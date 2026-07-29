@@ -1,0 +1,48 @@
+@model IEnumerable<Tyrion.Mvc.ViewModels.OrderViewModel>
+@{
+    ViewBag.Title = "Orders";
+}
+
+<h2>Orders</h2>
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        <div class="btn-group" role="group">
+            @Html.ActionLink("All", "Index", new { status = (string)null }, new { @class = "btn btn-outline-secondary" + (ViewBag.StatusFilter == null ? " active" : "") })
+            @Html.ActionLink("Pending", "Index", new { status = "Pending" }, new { @class = "btn btn-outline-secondary" + (ViewBag.StatusFilter == "Pending" ? " active" : "") })
+            @Html.ActionLink("Processing", "Index", new { status = "Processing" }, new { @class = "btn btn-outline-secondary" + (ViewBag.StatusFilter == "Processing" ? " active" : "") })
+            @Html.ActionLink("Shipped", "Index", new { status = "Shipped" }, new { @class = "btn btn-outline-secondary" + (ViewBag.StatusFilter == "Shipped" ? " active" : "") })
+            @Html.ActionLink("Delivered", "Index", new { status = "Delivered" }, new { @class = "btn btn-outline-secondary" + (ViewBag.StatusFilter == "Delivered" ? " active" : "") })
+        </div>
+    </div>
+</div>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Order #</th>
+            <th>Customer</th>
+            <th>Status</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.ActionLink(item.OrderNumber, "Details", new { id = item.Id })</td>
+                <td>@item.CustomerName</td>
+                <td><span class="badge bg-secondary">@item.Status</span></td>
+                <td>@item.ItemCount</td>
+                <td>@item.Total.ToString("C")</td>
+                <td>@item.OrderDate.ToString("MMM dd, yyyy")</td>
+                <td>
+                    @Html.ActionLink("Details", "Details", new { id = item.Id }, new { @class = "btn btn-sm btn-outline-primary" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
